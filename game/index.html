@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Sigil Duel — a turn-based card battler</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="table">
+  <div id="felt-glow"></div>
+
+  <!-- Opponent zone -->
+  <section id="enemy-zone" class="zone">
+    <div class="hero-row">
+      <div id="enemy-portrait" class="portrait enemy" title="Vex, the Ash Oracle">
+        <div class="portrait-face">V</div>
+        <div class="portrait-name">VEX · ORACLE</div>
+        <div class="life-badge"><span class="heart">&#9829;</span><span id="enemy-life">30</span></div>
+        <div class="shield-badge" id="enemy-shield" hidden>&#128737; <span>0</span></div>
+      </div>
+      <div id="enemy-hand" class="hand enemy-hand" aria-label="Opponent hand"></div>
+      <div class="pile-col">
+        <div class="pile deck-pile" id="enemy-deck"><span class="pile-count">20</span><span class="pile-label">DECK</span></div>
+        <div class="energy-pips" id="enemy-energy" title="Opponent energy"></div>
+      </div>
+    </div>
+    <div id="enemy-board" class="board" aria-label="Opponent board"></div>
+  </section>
+
+  <!-- Centre strip: turn banner, log, controls -->
+  <section id="centre-strip">
+    <div id="turn-banner">YOUR TURN</div>
+    <div id="battle-log" aria-live="polite">Welcome to the duel.</div>
+    <div id="combo-meter" title="Play two cards of one sigil in a turn for a combo">
+      <span class="combo-label">SIGIL COMBO</span>
+      <span class="combo-sigil" data-sigil="flame">&#9650;</span>
+      <span class="combo-sigil" data-sigil="tide">&#9679;</span>
+      <span class="combo-sigil" data-sigil="thorn">&#9670;</span>
+      <span class="combo-sigil" data-sigil="star">&#9733;</span>
+    </div>
+    <button id="end-turn-btn" type="button">END TURN <span class="key-hint">Space</span></button>
+  </section>
+
+  <!-- Player zone -->
+  <section id="player-zone" class="zone">
+    <div id="player-board" class="board" aria-label="Your board"></div>
+    <div class="hero-row">
+      <div id="player-portrait" class="portrait player" title="You, the Ember Adept">
+        <div class="portrait-face">A</div>
+        <div class="portrait-name">YOU · ADEPT</div>
+        <div class="life-badge"><span class="heart">&#9829;</span><span id="player-life">30</span></div>
+        <div class="shield-badge" id="player-shield" hidden>&#128737; <span>0</span></div>
+      </div>
+      <div id="player-hand" class="hand player-hand" aria-label="Your hand"></div>
+      <div class="pile-col">
+        <div class="pile deck-pile" id="player-deck"><span class="pile-count">20</span><span class="pile-label">DECK</span></div>
+        <div class="pile discard-pile" id="player-discard"><span class="pile-count">0</span><span class="pile-label">DISCARD</span></div>
+        <div class="energy-pips" id="player-energy" title="Your energy"></div>
+      </div>
+    </div>
+  </section>
+
+  <div id="fx-layer"></div>
+  <div id="toast" hidden></div>
+
+  <!-- Title screen -->
+  <div id="title-screen" class="overlay">
+    <div class="title-card">
+      <div class="title-sigils">
+        <span class="sigil-flame">&#9650;</span><span class="sigil-tide">&#9679;</span>
+        <span class="sigil-thorn">&#9670;</span><span class="sigil-star">&#9733;</span>
+      </div>
+      <h1>EMBER SIGIL<br>DUEL</h1>
+      <p class="tagline">A turn-based card battler. Outplay <b>Vex, the Ash Oracle</b> —
+        summon sigil creatures, chain combos, and burn her 30 Life to zero.</p>
+      <div class="how-to">
+        <div><b>1</b> Click a card (or keys 1–7) to play it for energy.</div>
+        <div><b>2</b> Click a ready creature, then a target, to attack.</div>
+        <div><b>3</b> Two cards of one sigil in a turn = combo bonus.</div>
+      </div>
+      <div class="difficulty-row" role="group" aria-label="Difficulty">
+        <button type="button" class="diff-btn" data-diff="casual">CASUAL</button>
+        <button type="button" class="diff-btn selected" data-diff="duelist">DUELIST</button>
+        <button type="button" class="diff-btn" data-diff="oracle">ORACLE</button>
+      </div>
+      <button id="start-btn" type="button">START DUEL</button>
+      <p class="title-keys">Mouse + keyboard · Space = end turn · M = mute · R = restart</p>
+    </div>
+    <div class="title-fan" id="title-fan" aria-hidden="true"></div>
+  </div>
+
+  <!-- End screen -->
+  <div id="end-screen" class="overlay" hidden>
+    <div class="end-card">
+      <div id="end-sigil">&#9733;</div>
+      <h1 id="end-title">VICTORY</h1>
+      <p id="end-text">The Ash Oracle bows to your sigils.</p>
+      <div id="end-stats"></div>
+      <button id="again-btn" type="button">DUEL AGAIN</button>
+      <p class="title-keys">Press R to restart</p>
+    </div>
+  </div>
+</div>
+
+<script src="cards.js"></script>
+<script src="audio.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
